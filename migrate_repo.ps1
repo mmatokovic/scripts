@@ -31,7 +31,7 @@ if (-not $DestinationUrl) { $DestinationUrl = Read-Host 'Enter the Bitbucket rep
 Assert-GitUrl $SourceUrl
 Assert-GitUrl $DestinationUrl
 
-$gitExecutable = (Get-Command git.exe -CommandType Application -ErrorAction Stop).Source
+$gitExecutable = (Get-Command git.exe -CommandType Application -ErrorAction Stop | Select-Object -First 1).Source
 $work = Join-Path ([System.IO.Path]::GetTempPath()) ("git-migration-" + [guid]::NewGuid().ToString('N'))
 # Do not reuse a pre-existing directory; only clean up after successful creation.
 New-Item -ItemType Directory -Path $work -ErrorAction Stop | Out-Null
