@@ -1,0 +1,30 @@
+name: Test migration script
+on:
+  pull_request:
+    paths:
+      - migrate_repo.bat
+      - migrate_repo.ps1
+      - tests/migrate_repo.test.ps1
+      - .github/workflows/test-migration.yml
+  push:
+    branches: [main]
+    paths:
+      - migrate_repo.bat
+      - migrate_repo.ps1
+      - tests/migrate_repo.test.ps1
+      - .github/workflows/test-migration.yml
+
+permissions:
+  contents: read
+
+jobs:
+  migration:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Test with local repositories
+        shell: powershell
+        run: .\tests\migrate_repo.test.ps1
