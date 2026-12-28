@@ -76,3 +76,6 @@ try {
 } finally {
     Remove-Item -LiteralPath $root -Recurse -Force
 }
+
+# Expected Git failure is caught above; report success only after every assertion.
+exit 0
